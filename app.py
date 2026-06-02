@@ -1,22 +1,24 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    user = "Студент 1-го курсу Мординський Владислав"
-    return render_template("index.html", username=user)
+    return "Головна працює"
 
-@app.route("/about")
-def about():
-    tech_list = [
-        "Git & GitHub",
-        "Python",
-        "Virtual Environments (venv)",
-        "Flask Framework",
-        "Jinja2 Templates"
-    ]
-    return render_template("about.html", technologies=tech_list)
+@app.route("/feedback", methods=["GET", "POST"])
+def feedback():
+    if request.method == "POST":
+        name = request.form.get("user_name")
+        message = request.form.get("user_message")
+
+        return render_template(
+            "success.html",
+            name=name,
+            message=message
+        )
+
+    return render_template("feedback.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
